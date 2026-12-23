@@ -1,0 +1,6 @@
+.pio/
+.vscode/
+*.bin
+hosting/ota/
+.firebase/
+ota_private_key.pem

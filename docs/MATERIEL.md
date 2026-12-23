@@ -77,6 +77,8 @@ semelle (mousse 1 mm). `tpu_kit` (facultatif, TPU 95A) : 4 patins, patin du capt
 
 Déjà dans le panier : MaTouch MTE21RO, anneau ADA1586, cordon USB-A/USB-C 1 m, alimentation 5 V 3 A.
 
+Liste imprimable avec cases à cocher : `docs/materiel-cupola.pdf`.
+
 À ajouter :
 
 | Article | Rôle | Remarque |
@@ -93,6 +95,7 @@ Déjà dans le panier : MaTouch MTE21RO, anneau ADA1586, cordon USB-A/USB-C 1 m,
 | Condensateur 100 nF | Découplage du 74AHCT125 | |
 | Plaque à pastilles 5 × 7 cm | Plaque principale (18 colonnes × 15 ou 16 rangées) | Avec 15 rangées (A–O) : la rangée P du dossier de montage est la rangée O (rail masse), et le fil DIN de l'anneau se soude en N7 avec un cavalier N7–N8 au lieu du pont N8–O8 |
 | Fil souple, gaine thermo | Assemblage | |
+| Adaptateur USB-C coudé 90° (mâle / femelle, coudé haut-bas) | Facultatif : la prise du MaTouch s'ouvre vers l'arrière, l'adaptateur fait repartir la fiche à plat vers le bas | Se monte aussi avec la fiche droite ; vérifier que l'adaptateur passe dans la fenêtre du berceau |
 | Mousse adhésive double face 1 mm | Carré de 7 mm sur le plot du capteur | Ou le patin TPU |
 
 Optionnel mais recommandé :

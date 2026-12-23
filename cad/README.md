@@ -30,6 +30,10 @@ tête de 110 mm de long.
   centre du socle, quelle que soit l'inclinaison. Position calculée à partir des masses (`m_*`) : 40,8 mm
   de l'avant. Vérification sur les volumes réels des STL, MaTouch à 120 g : 40,8 mm. Si votre MaTouch
   pèse autre chose, changer `m_matouch` ; tout suit.
+- **Tenue du MaTouch.** Le boîtier est étagé : partie large Ø79 × 14 mm à l'avant (elle tourne), corps
+  étroit Ø48 × 26 mm à l'arrière, dont seuls les 12 derniers millimètres sont fixes. Le bord arrière du corps
+  étroit repose sur un tube d'appui du berceau (la vitre est alors à `screen_recess` du bord) et un collier à
+  6 nervures d'écrasement serre la partie fixe. Rien ne touche la partie qui tourne.
 - **Tourelle centrale.** Elle ne porte rien : c'est une gaine qui cache le câble entre socle et tête.
 - **Ailes.** Elles s'aimantent sur la face extérieure des bras, dans l'axe de la fourche. Le téton de
   centrage est court et dépouillé : sous un choc l'aile bascule et se détache.
@@ -43,7 +47,9 @@ par défaut), et le fichier refuse de se construire si la tête touche le socle 
 | Variable | Défaut | À vérifier |
 |---|---|---|
 | `mt_d` | 79 | diamètre réel du boîtier |
-| `mt_crown_len` | 14 | longueur, depuis la vitre, de la partie **qui tourne** |
+| `mt_crown_len` | 14 | longueur, depuis la vitre, de la partie large **qui tourne** (Ø `mt_d`) |
+| `mt_rear_d` | 48 | diamètre du corps arrière étroit (0 = boîtier cylindrique) |
+| `mt_rear_fix` | 12 | longueur **fixe** au bout du corps étroit : la seule partie tenue |
 | `ring_h` | 3.6 | épaisseur totale de l'anneau |
 | `cable_pass_d` | 17 | la fiche USB-C de votre câble doit passer |
 | `splice_w` | 24 | zone de raccord du socle : la plaque de raccord (20 mm de large) y tient à plat |
@@ -55,7 +61,8 @@ par défaut), et le fichier refuse de se construire si la tête touche le socle 
 
 Imprimer **`test_fit`** en premier, MaTouch et câble en main. Trois pièces :
 
-1. l'arrière du berceau à l'échelle 1 (21 mm de haut) : serrage du MaTouch (`mt_grip_clear`), plots d'appui,
+1. l'arrière du berceau à l'échelle 1 (21 mm de haut) : appui du bord arrière du corps étroit, collier de serrage
+   de la partie fixe (`mt_grip_clear`, 6 nervures d'écrasement), plots d'appui,
    fond, et la **fenêtre radiale de la prise USB-C**. Poser le MaTouch dedans, prise vers la fenêtre, et
    brancher le câble par la fenêtre. À vérifier : la fiche entre sans forcer (largeur `usb_plug_w`, épaisseur
    `usb_plug_t`), elle est centrée en hauteur dans la fenêtre (sinon corriger `usb_z`), et le bout de sa partie

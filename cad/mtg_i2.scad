@@ -24,7 +24,10 @@ $fn = 96;
 /* [MaTouch ESP32-S3 Rotary 2.1" — À MESURER AU PIED À COULISSE] */
 mt_d         = 79;     // diamètre extérieur du boîtier alu
 mt_len       = 40;     // profondeur totale
-mt_crown_len = 14;     // longueur (depuis la vitre) de la partie TOURNANTE : aucun contact dessus
+mt_crown_len = 14;     // longueur (depuis la vitre) de la partie large TOURNANTE : aucun contact dessus
+mt_rear_d    = 48;     // diamètre du corps arrière étroit (0 = boîtier cylindrique sur toute sa longueur)
+mt_rear_fix  = 12;     // longueur FIXE à l'arrière du corps étroit, la seule partie tenue
+mt_seat_w    = 1.6;    // largeur d'appui sous le bord arrière du corps étroit
 mt_grip_clear  = 0.20; // jeu radial sur la partie fixe (des nervures d'écrasement rattrapent)
 mt_crown_clear = 0.60; // jeu radial autour de la couronne
 
@@ -239,6 +242,7 @@ assert(head_clear > 3, "La tête touche le socle : augmenter col_h");
 assert(fork_cb >= 0 && fork_cb < fork_t - pad_h - 3, "fork_scr_len incompatible avec fork_t");
 assert(base_af/2 - y_out - fit_slot >= 4, "Socle trop étroit pour la fourche : augmenter base_d");
 assert(abs(wing_pitch) <= 30, "wing_pitch : rester entre -30 et +30 (aimants / vis de bras)");
+assert(mt_rear_d == 0 || (mt_rear_d < floor_hole_d && mt_rear_fix <= mt_len - mt_crown_len), "mt_rear_d / mt_rear_fix incohérents");
 assert(usb_exit == "plat" || usb_exit == "coude", "usb_exit : \"plat\" ou \"coude\"");
 assert(!usb_flat || usb_angle == 270, "usb_exit = \"plat\" : la prise doit pointer vers le bas (usb_angle = 270)");
 assert(!usb_flat || standoff >= usb_z + usb_plug_t/2 + 1.5, "standoff trop faible pour la fiche à plat");
@@ -361,13 +365,33 @@ module cradle_local() {
         if (usb_flat) rotate([0, 0, usb_angle]) translate([mt_d/2 - 3, -usb_cw/2, usb_zc0])          // fenêtre radiale dans la paroi
             cube([halo_w + 6, usb_cw, z_floor - usb_zc0 + 0.01]);
     }
-    for (a = [30:60:359]) rotate([0, 0, usb_angle + a]) translate([mt_d/2 - 0.2, -0.6, z_crown + 1.5])   // nervures d'écrasement (hors canal USB)
-        cube([mt_grip_clear + 0.5, 1.2, z_floor - z_crown - 1.5]);
+    if (mt_rear_d == 0)
+        for (a = [30:60:359]) rotate([0, 0, usb_angle + a]) translate([mt_d/2 - 0.2, -0.6, z_crown + 1.5])   // nervures d'écrasement (hors canal USB)
+            cube([mt_grip_clear + 0.5, 1.2, z_floor - z_crown - 1.5]);
+    else rear_seat();
     for (a = [30:60:359]) rotate([0, 0, usb_angle + a]) intersection() {                      // plots d'appui arrière (hors encoche)
         translate([floor_hole_d/2 + 1, -3.5, z_mt_back]) cube([mt_d/2, 7, standoff + 0.1]);
         cylinder(d = mt_d + 1, h = z_floor + 1);
     }
 }
+// MaTouch étagé : le bord arrière du corps étroit repose sur un tube d'appui (vitre à screen_recess du bord),
+// et un collier à nervures tient la partie fixe. Rien ne touche la partie large qui tourne.
+seat_col_id = mt_rear_d + 2*mt_grip_clear + 0.1;
+seat_col_w  = 1.8;
+seat_col_h  = mt_rear_fix - 2;
+module rear_seat() {
+    difference() {
+        union() {
+            translate([0, 0, z_mt_back]) tube(seat_col_id/2 + seat_col_w, mt_rear_d/2 - mt_seat_w, z_cr_back - z_mt_back);   // appui, du fond au bord arrière
+            translate([0, 0, z_mt_back - seat_col_h]) tube(seat_col_id/2 + seat_col_w, seat_col_id/2, seat_col_h + 0.01);                  // collier
+        }
+        rotate([0, 0, usb_angle]) translate([0, -usb_cw/2, z_mt_back - 0.01]) cube([mt_d/2, usb_cw, standoff + floor_t + 1]);   // passage de la fiche
+        translate([0, 0, z_mt_back - seat_col_h - 0.01]) cylinder(d1 = seat_col_id + 1.2, d2 = seat_col_id, h = 0.6);           // chanfrein d'entrée
+    }
+    for (a = [30:60:359]) rotate([0, 0, usb_angle + a]) translate([seat_col_id/2 - 0.45, -0.6, z_mt_back - seat_col_h + 1.5])   // nervures d'écrasement
+        cube([0.5, 1.2, seat_col_h - 1.5]);
+}
+module tube(ro, ri, h) { difference() { cylinder(r = ro, h = h); translate([0, 0, -1]) cylinder(r = ri, h = h + 2); } }
 module cradle() { rotate([180, 0, 0]) translate([0, 0, -z_cr_back]) cradle_local(); }
 
 // =====================================================================================
@@ -683,7 +707,10 @@ module assembly(ghost = true) {
         color("#e0e0da") ring_holder_local();
         color("#eeeeea") rear_cap_local();
         if (ghost) {
-            color("#30343a") translate([0, 0, screen_recess]) cylinder(d = mt_d, h = mt_len);
+            color("#30343a") translate([0, 0, screen_recess]) {
+                cylinder(d = mt_d, h = mt_rear_d == 0 ? mt_len : mt_crown_len);
+                cylinder(d = mt_rear_d == 0 ? mt_d : mt_rear_d, h = mt_len);
+            }
             color("#ffb347") translate([0, 0, screen_recess - 0.05]) cylinder(d = 54, h = 0.1);
             color("#226633") translate([0, 0, z_hold + 0.1]) difference() { cylinder(d = ring_od, h = ring_h); translate([0, 0, -1]) cylinder(d = ring_id, h = 9); }
             pcb_ghost();

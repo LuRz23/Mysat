@@ -10,6 +10,8 @@ affiche aussi en direct les autres canaux de MTG, ses éclairs, le Soleil et la 
 - **Dossier de montage complet** (plaques, câbles, impression, ordre de montage, contrôles) :
   [docs/montage-cupola.pdf](docs/montage-cupola.pdf). `docs/cablage-cupola.pdf` est le premier schéma, remplacé.
 - Boîtier imprimé en 3D : [cad/README.md](cad/README.md), fichiers à imprimer dans `cad/out/`
+- **Notice d'utilisation** (pour la personne qui reçoit l'objet : modes, gestes, réglages, dépannage) :
+  [docs/notice-cupola.pdf](docs/notice-cupola.pdf)
 
 ## Organisation
 

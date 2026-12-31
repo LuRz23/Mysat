@@ -4,6 +4,22 @@ Objet de bureau sur MaTouch ESP32-S3 Rotary 2.1" avec anneau NeoPixel 24 LED :
 il montre la Terre vue par Meteosat, pointe vers MTG-I2, suit l'ISS et montre la Terre qu'elle survole. Il
 affiche aussi en direct les autres canaux de MTG, ses éclairs, le Soleil et la Terre vue par d'autres satellites.
 
+> [!WARNING]
+> **Faille de sécurité connue, pas encore corrigée (31 décembre 2026). À lire avant de connecter l'objet au Wi-Fi,
+> surtout dans une entreprise, une école ou un fablab.**
+>
+> Pour régler le Wi-Fi, l'objet ouvre son propre réseau, `Cupola-XXXX`, **sans mot de passe**. Il le fait au premier
+> démarrage, avec « Changer de Wi-Fi », et chaque fois qu'il démarre sans trouver son Wi-Fi. Tant que l'écran affiche
+> « Bonjour ! » et le QR code, quelqu'un à portée peut remplacer le programme de l'objet, sans mot de passe ni
+> signature, et récupérer le mot de passe du Wi-Fi. Toutes les versions sont concernées, jusqu'à la 0.1.0 comprise.
+>
+> - **Ne le mettez pas sur le réseau d'une entreprise** sans l'accord du service informatique. Pour le montrer, le
+>   partage de connexion d'un téléphone suffit.
+> - **Ne laissez pas le QR code affiché** : réglez le Wi-Fi tout de suite, ou débranchez l'objet.
+> - **Si vous construisez le vôtre**, changez l'adresse et la clé des mises à jour à distance. Avec celles de ce
+>   dépôt, il installe tout seul les versions publiées par l'auteur : voir
+>   [Mise à jour à distance](#mise-à-jour-à-distance).
+
 - Cahier des charges : [docs/BRIEF-FIRMWARE.md](docs/BRIEF-FIRMWARE.md)
 - Matériel, câblage et liste de courses : [docs/MATERIEL.md](docs/MATERIEL.md)
 - Vérifications à faire à la réception du matériel : [docs/MISE-EN-ROUTE.md](docs/MISE-EN-ROUTE.md)
@@ -60,6 +76,12 @@ aucun de ces modes n'est affiché. La liste des vues, leurs adresses et leur rec
 L'objet lit régulièrement le manifeste `https://xmasat.web.app/ota/manifest.json` (Firebase Hosting)
 et installe le firmware annoncé s'il est strictement plus récent que le sien.
 
+**Dans ce dépôt, cette adresse et la clé publique sont celles de l'auteur.** Avant de flasher votre propre objet,
+choisissez :
+
+- aucune mise à jour à distance : supprimez la ligne `CUPOLA_OTA_MANIFEST_URL` de `platformio.ini` ;
+- vos propres mises à jour : mettez votre adresse sur cette ligne, et créez vos clés comme ci-dessous.
+
 Les outils demandent Python 3 et les paquets `cryptography` et `platformio`
 (`python -m pip install cryptography platformio`), plus Node.js pour l'outil Firebase
 (`npm install -g firebase-tools`).
@@ -88,6 +110,9 @@ Sécurités en place :
 - un firmware reçu par le réseau démarre à l'essai, et n'est confirmé que s'il parvient à relire le
   manifeste dans les dix minutes ; sinon l'objet revient tout seul à la version précédente ;
 - tant que `src/ota_pubkey.h` contient une clé vide, toute mise à jour à distance est refusée.
+
+Ce que la signature ne protège pas encore : la page de réglage du Wi-Fi accepte un programme non signé (voir
+l'avertissement en tête de page).
 
 ## État
 

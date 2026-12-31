@@ -6,7 +6,8 @@ Cocher au fur et à mesure ; noter ce qui cloche pour le reporter.
 
 ## Avant de brancher
 
-- [ ] `src/ota_pubkey.h` contient bien une clé (pas `""`), et `ota_private_key.pem` est sauvegardée hors du dépôt.
+- [ ] `src/ota_pubkey.h` contient bien **votre** clé (celle du dépôt est celle de l'auteur : voir « Mise à jour à
+  distance » dans le [README](../README.md)), et `ota_private_key.pem` est sauvegardée hors du dépôt.
 - [ ] `python -m pip install platformio cryptography` est fait.
 - [ ] Câblage conforme au dossier [montage-cupola.pdf](montage-cupola.pdf) (résumé dans [MATERIEL.md](MATERIEL.md)). **Ne pas brancher l'anneau pour le tout premier essai.**
 
@@ -50,6 +51,10 @@ Passer d'abord le Wi-Fi (étape 3), sinon l'écran de configuration garde la mai
 - [ ] **Glissement** sur la vue Europe : l'image suit le doigt, puis se recharge autour du nouveau centre.
 
 ## 3. Wi-Fi, heure, page locale
+
+> [!WARNING]
+> Le réseau `Cupola-XXXX` n'a pas de mot de passe : c'est une faille connue. Lire l'avertissement en tête du
+> [README](../README.md) avant de saisir un Wi-Fi. Pas de réseau d'entreprise, et ne pas laisser le QR code affiché.
 
 Constaté sur la carte au premier essai, et corrigé dans le firmware : à pleine puissance, le réseau
 `Cupola-XXXX` était à peine visible et ne donnait pas d'adresse (169.254.x.x sous Windows). La puissance

@@ -132,7 +132,8 @@ Une seule règle, comme une montre :
 
 ## Socle technique
 - **Framework** : PlatformIO (ou Arduino IDE), en partant de l'exemple Makerfabs. LVGL pour l'interface, framebuffer en PSRAM.
-- **Wi-Fi** : WiFiManager (portail captif au premier démarrage).
+- **Wi-Fi** : WiFiManager (portail captif au premier démarrage). Depuis la 0.1.1, ce réseau de réglage a un mot de passe,
+  neuf à chaque ouverture et affiché à l'écran, et sa page refuse tout programme.
 - **Heure** : NTP (`fr.pool.ntp.org`, puis `pool.ntp.org`), fuseau Europe/Paris.
 - **Page locale** : `http://cupola.local` (mDNS) pour la config, stockée en NVS ou en JSON dans LittleFS.
 - **OTA** : ArduinoOTA en local, plus une mise à jour HTTP depuis une URL pour plus tard.

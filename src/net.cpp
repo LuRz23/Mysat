@@ -13,6 +13,7 @@
 #include <WiFiClientSecure.h>
 #include <WiFiManager.h>
 #include <esp_ota_ops.h>
+#include <esp_wifi.h>
 #include <mbedtls/sha256.h>
 
 #include <algorithm>
@@ -30,6 +31,7 @@
 #include "passes.h"
 #include "settings.h"
 #include "photo.h"
+#include "portal.h"
 #include "under.h"
 #include "web_page.h"
 #include "wms.h"
@@ -945,7 +947,7 @@ void updatePass() {
 // ------------------------------------------------------------------ tâche de fond
 
 bool g_updating = false;
-char g_apName[24] = "";
+PortalAccess g_portal;  // nom et mot de passe du réseau de réglage, tirés à chaque ouverture
 std::atomic<int> g_disconnectReason{0};  // raison de la dernière déconnexion de la box
 
 void publishStatus() {
@@ -964,7 +966,8 @@ void publishStatus() {
   strlcpy(g_pending.status.ssid, online ? WiFi.SSID().c_str() : "", sizeof g_pending.status.ssid);
   strlcpy(g_pending.status.accessCode, g_accessCode, sizeof g_pending.status.accessCode);
   strlcpy(g_pending.status.ip, online ? WiFi.localIP().toString().c_str() : "", sizeof g_pending.status.ip);
-  strlcpy(g_pending.status.apName, g_apName, sizeof g_pending.status.apName);
+  strlcpy(g_pending.status.apName, g_portal.name, sizeof g_pending.status.apName);
+  strlcpy(g_pending.status.apPassword, g_portal.password, sizeof g_pending.status.apPassword);
   g_pending.statusDirty = true;
   xSemaphoreGive(g_lock);
 }
@@ -1166,6 +1169,37 @@ void startServer() {
   g_server.begin();
 }
 
+// ------------------------------------------------------------------ réseau de réglage du Wi-Fi
+
+// WiFiManager sait aussi recevoir un programme par sa page de réglage, et l'installe sans demander de
+// signature. On prend ses deux adresses avant lui (le serveur garde la première inscrite) et on les
+// refuse : le fichier reçu est jeté.
+void refuseUnsignedFirmware() {
+  for (const char* path : {R_update, R_updatedone})
+    g_wifiManager.server->on(path, [] {
+      g_wifiManager.server->send(403, "text/plain; charset=utf-8", "Cupola n'installe que ses mises à jour signées.");
+    });
+}
+
+// Protection que la radio applique vraiment, pas celle qu'on lui a demandée.
+bool portalIsProtected() {
+  wifi_config_t config;
+  return esp_wifi_get_config(WIFI_IF_AP, &config) == ESP_OK && config.ap.authmode != WIFI_AUTH_OPEN;
+}
+
+// Ouvre le réseau de réglage, avec un nom et un mot de passe neufs. Au démarrage (tryKnownWifi), il ne
+// s'ouvre que si le Wi-Fi connu ne répond pas. À appeler radio allumée : le tirage de la puce n'est
+// vraiment aléatoire qu'à cette condition.
+void openPortal(bool tryKnownWifi) {
+  g_portal = makePortalAccess([]() -> unsigned { return esp_random(); });
+  if (tryKnownWifi) g_wifiManager.autoConnect(g_portal.name, g_portal.password);
+  else g_wifiManager.startConfigPortal(g_portal.name, g_portal.password);
+  if (g_wifiManager.getConfigPortalActive() && !portalIsProtected()) {
+    g_wifiManager.stopConfigPortal();
+    logLine("réseau de réglage refermé : il n'était pas protégé par le mot de passe");
+  }
+}
+
 // Reprend ce que l'interface a demandé depuis le menu rapide.
 void handleInbox(bool* serverRunning) {
   xSemaphoreTake(g_lock, portMAX_DELAY);
@@ -1199,7 +1233,7 @@ void handleInbox(bool* serverRunning) {
     // Le portail utilise le même port que la page locale : on lui laisse la place.
     if (*serverRunning) g_server.stop();
     *serverRunning = false;
-    g_wifiManager.startConfigPortal(g_apName);
+    openPortal(false);
     logLine("portail Wi-Fi rouvert depuis le menu");
   }
 }
@@ -1228,8 +1262,6 @@ void logRadioScan() {
 }
 
 void task(void*) {
-  snprintf(g_apName, sizeof g_apName, "Cupola-%04X", static_cast<unsigned>(ESP.getEfuseMac() >> 32) & 0xFFFF);
-
   WiFi.mode(WIFI_STA);
   WiFi.setHostname(kHostname);
   WiFi.setAutoReconnect(true);
@@ -1261,7 +1293,11 @@ void task(void*) {
   // relance le serveur DHCP du point d'accès. Sans cela, sur la carte, les appareils se connectaient
   // au réseau Cupola-XXXX sans jamais recevoir d'adresse (169.254.x.x sous Windows).
   g_wifiManager.setAPStaticIPConfig(IPAddress(192, 168, 4, 1), IPAddress(192, 168, 4, 1), IPAddress(255, 255, 255, 0));
-  g_wifiManager.autoConnect(g_apName);  // se connecte au Wi-Fi connu, sinon ouvre le portail
+  g_wifiManager.setWebServerCallback(refuseUnsignedFirmware);
+  std::vector<const char*> menu = {"wifi", "info", "exit"};  // sans le bouton « Update »
+  g_wifiManager.setMenu(menu);
+  g_wifiManager.setShowInfoUpdate(false);
+  openPortal(true);  // se connecte au Wi-Fi connu, sinon ouvre le réseau de réglage
 
   bool servicesStarted = false, serverRunning = false;
   uint32_t nextImageMs = 0, nextIssTryMs = 0;
@@ -1294,7 +1330,8 @@ void task(void*) {
       lastPortalTraceMs = millis();
       static int traces = 0;
       if (traces++ % 6 == 0) Serial.print(g_radioScan);  // toutes les 30 secondes
-      Serial.printf("[portail] %s  adresse %s  canal %d  appareils %d  mode %d  puissance %.1f dBm\n", g_apName,
+      Serial.printf("[portail] %s (%s)  adresse %s  canal %d  appareils %d  mode %d  puissance %.1f dBm\n",
+                    g_portal.name, portalIsProtected() ? "avec mot de passe" : "OUVERT À TOUS",
                     WiFi.softAPIP().toString().c_str(), static_cast<int>(WiFi.channel()), WiFi.softAPgetStationNum(),
                     static_cast<int>(WiFi.getMode()), WiFi.getTxPower() / 4.0);
     }

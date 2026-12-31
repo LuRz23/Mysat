@@ -442,6 +442,7 @@ int main(int argc, char** argv) {
   // Premier démarrage : pas de Wi-Fi connu, l'écran de configuration prend la main.
   g_host.net.portalActive = true;
   strcpy(g_host.net.apName, "Cupola-3F2A");
+  strcpy(g_host.net.apPassword, "kp7w-3nxa-9tqm");
   ui::supervise(&g_modes);
   capture(dir, "0-wifi");
 
@@ -456,7 +457,7 @@ int main(int argc, char** argv) {
   strcpy(g_host.net.ssid, "Maison");
   strcpy(g_host.net.ip, "192.168.1.42");
   strcpy(g_host.net.accessCode, "kp7w3nxa");
-  g_host.version = "0.1.0";
+  g_host.version = "0.1.1";
   ui::toggleMenu();
   ui::supervise(&g_modes);
   g_modes.rotate(1, g_tickMs);

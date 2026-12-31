@@ -52,20 +52,21 @@ Passer d'abord le Wi-Fi (étape 3), sinon l'écran de configuration garde la mai
 
 ## 3. Wi-Fi, heure, page locale
 
-> [!WARNING]
-> Le réseau `Cupola-XXXX` n'a pas de mot de passe : c'est une faille connue. Lire l'avertissement en tête du
-> [README](../README.md) avant de saisir un Wi-Fi. Pas de réseau d'entreprise, et ne pas laisser le QR code affiché.
-
 Constaté sur la carte au premier essai, et corrigé dans le firmware : à pleine puissance, le réseau
 `Cupola-XXXX` était à peine visible et ne donnait pas d'adresse (169.254.x.x sous Windows). La puissance
 d'émission est réduite à 8,5 dBm et le portail est sur le canal 11. Le moniteur série affiche
-les lignes `[radio]`, `[portail]` et `[wifi]` pour diagnostiquer ; ouvrir le moniteur avec
-`python -m platformio device monitor --port COM3` (numéro de port donné par `python -m platformio device list`).
+les lignes `[radio]`, `[portail]` et `[wifi]` pour diagnostiquer ; `[portail]` doit dire « avec mot de passe ».
+Ouvrir le moniteur avec `python -m platformio device monitor --port COM3` (numéro de port donné par
+`python -m platformio device list`).
 La carte ne gère que le Wi-Fi 2,4 GHz. Si le téléversement ne trouve aucun port, changer de câble USB-C :
 certains ne transportent que le courant.
 
-- [ ] Scanner le QR code : le téléphone rejoint le réseau `Cupola-XXXX` et la page de configuration s'ouvre.
-  Si elle ne s'ouvre pas seule, aller sur `http://192.168.4.1`.
+- [ ] Scanner le QR code : le téléphone rejoint le réseau `Cupola-XXXX` sans rien demander (le code porte le mot de
+  passe) et la page de configuration s'ouvre. Si elle ne s'ouvre pas seule, aller sur `http://192.168.4.1`.
+- [ ] Sans le QR code, depuis un autre appareil : le réseau `Cupola-XXXX` demande un mot de passe. Celui de l'écran,
+  tirets compris, est accepté ; un autre est refusé.
+- [ ] Depuis un appareil relié à ce réseau, `http://192.168.4.1/update` répond « Cupola n'installe que ses mises à
+  jour signées. », sans formulaire d'envoi.
 - [ ] Après saisie du Wi-Fi, l'écran « Bonjour ! » disparaît en moins d'une minute.
 - [ ] Menu rapide → « Réseau » : le nom du Wi-Fi, l'adresse et le **mot de passe de l'objet** s'affichent.
 - [ ] `http://cupola.local` s'ouvre depuis un ordinateur du même Wi-Fi (sinon, utiliser l'adresse affichée).
@@ -73,9 +74,9 @@ certains ne transportent que le courant.
 - [ ] Modifier la luminosité de l'écran sur la page puis « Enregistrer » : le navigateur demande l'identifiant
   `cupola` et le mot de passe de l'objet, puis l'écran change tout de suite.
 - [ ] Débrancher et rebrancher : le réglage est conservé et l'objet se reconnecte seul.
-- [ ] Menu rapide → « Changer de Wi-Fi » → « Oui » : l'écran QR revient ; une fois le Wi-Fi ressaisi,
-  `cupola.local` répond de nouveau. **C'est le passage le plus incertain du firmware** (le portail et la page
-  locale se partagent le même port).
+- [ ] Menu rapide → « Changer de Wi-Fi » → « Oui » : l'écran QR revient, avec un autre nom de réseau et un autre mot de
+  passe ; une fois le Wi-Fi ressaisi, `cupola.local` répond de nouveau. **C'est le passage le plus incertain du
+  firmware** (le portail et la page locale se partagent le même port).
 
 ## 4. Vue par MTG-I1
 
@@ -131,15 +132,15 @@ Débrancher, câbler l'anneau (5 V, masse, donnée via le 74AHCT125 sur IO44), r
 
 À faire au moins une fois avant d'offrir l'objet : c'est ce qui permettra de le corriger ensuite.
 
-1. Passer `CUPOLA_VERSION` à `0.1.1` dans `platformio.ini`.
+1. Augmenter `CUPOLA_VERSION` dans `platformio.ini` : l'objet n'installe qu'une version plus récente que la sienne.
 2. `python tools/release.py`, puis `firebase deploy --only hosting`.
 3. Sur `cupola.local`, « Chercher une mise à jour ».
 
-- [ ] L'écran affiche « Mise à jour », l'objet redémarre, et la page indique la version 0.1.1.
+- [ ] L'écran affiche « Mise à jour », l'objet redémarre, et la page indique la nouvelle version.
 - [ ] La page affiche d'abord « (en cours de validation) », puis cette mention disparaît en moins de deux minutes.
 - [ ] Le journal contient « firmware confirmé ».
-- [ ] **Retour arrière** (optionnel mais rassurant) : publier une 0.1.2, lancer la mise à jour, puis couper le Wi-Fi
-  de la box dès le redémarrage. Au bout de dix minutes l'objet doit revenir seul en 0.1.1.
+- [ ] **Retour arrière** (optionnel mais rassurant) : publier encore une version, lancer la mise à jour, puis couper le
+  Wi-Fi de la box dès le redémarrage. Au bout de dix minutes l'objet doit revenir seul à la version précédente.
 
 ## 10. Veille nuit et endurance
 

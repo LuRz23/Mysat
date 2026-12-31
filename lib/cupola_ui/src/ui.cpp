@@ -10,6 +10,7 @@
 
 #include "astro.h"
 #include "cities.h"
+#include "portal.h"
 #include "ring.h"
 #include "sky.h"
 #include "sky_data.h"
@@ -960,21 +961,23 @@ class WifiSetupMode : public Mode {
   const char* name() const override { return "Wi-Fi"; }
   void enter() override {
     lv_obj_t* scr = newScreen();
-    const char* ap = g_host->net.apName;
-    lv_obj_align(label(scr, "Bonjour !", &font_cupola_30, lv_color_white()), LV_ALIGN_TOP_MID, 0, 56);
-    lv_obj_align(label(scr, "Scanne ce code pour me\nconnecter au Wi-Fi", &font_cupola_16, kGrey), LV_ALIGN_TOP_MID, 0, 100);
+    const NetStatus& net = g_host->net;
+    lv_obj_align(label(scr, "Bonjour !", &font_cupola_30, lv_color_white()), LV_ALIGN_TOP_MID, 0, 44);
+    lv_obj_align(label(scr, "Scanne ce code pour me\nconnecter au Wi-Fi", &font_cupola_16, kGrey), LV_ALIGN_TOP_MID, 0, 84);
 
-    // Code « rejoindre un réseau Wi-Fi » : le téléphone se connecte au point d'accès,
-    // puis la page de configuration s'ouvre toute seule.
-    const std::string payload = std::string("WIFI:T:nopass;S:") + ap + ";;";
+    // Code « rejoindre un réseau Wi-Fi » : le téléphone se connecte au réseau de réglage (le code
+    // porte aussi le mot de passe), puis la page de configuration s'ouvre toute seule.
+    const std::string payload = wifiQrText(net.apName, net.apPassword);
     lv_obj_t* qr = lv_qrcode_create(scr, 170, lv_color_black(), lv_color_white());
     lv_qrcode_update(qr, payload.c_str(), payload.size());
     lv_obj_set_style_border_color(qr, lv_color_white(), 0);
     lv_obj_set_style_border_width(qr, 8, 0);
-    lv_obj_align(qr, LV_ALIGN_CENTER, 0, 14);
+    lv_obj_align(qr, LV_ALIGN_CENTER, 0, -4);
 
-    lv_obj_align(label(scr, "ou rejoins le réseau", &font_cupola_16, kGrey), LV_ALIGN_BOTTOM_MID, 0, -84);
-    lv_obj_align(label(scr, ap, &font_cupola_22, kAmber), LV_ALIGN_BOTTOM_MID, 0, -52);
+    // Pour qui ne peut pas scanner : le mot de passe est à taper tel quel, tirets compris.
+    const std::string byHand = std::string("ou rejoins le réseau ") + net.apName + "\navec le mot de passe";
+    lv_obj_align(label(scr, byHand.c_str(), &font_cupola_16, kGrey), LV_ALIGN_BOTTOM_MID, 0, -88);
+    lv_obj_align(label(scr, net.apPassword, &font_cupola_22, kAmber), LV_ALIGN_BOTTOM_MID, 0, -54);
   }
   void update(uint32_t nowMs) override {
     // Un point bleu fait lentement le tour de l'anneau.

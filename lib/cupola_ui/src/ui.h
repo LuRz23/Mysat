@@ -83,8 +83,9 @@ struct IssState {
 
 // État du réseau, tenu à jour par la plateforme.
 struct NetStatus {
-  bool portalActive = false;  // l'objet attend qu'on lui donne un Wi-Fi (point d'accès ouvert)
-  char apName[24] = "";       // nom du point d'accès de configuration
+  bool portalActive = false;  // l'objet attend qu'on lui donne un Wi-Fi (son réseau de réglage est ouvert)
+  char apName[24] = "";       // nom de ce réseau de réglage
+  char apPassword[16] = "";   // et son mot de passe, neuf à chaque ouverture
   bool online = false;
   bool updating = false;      // une mise à jour du firmware est en cours d'installation
   char ssid[33] = "";

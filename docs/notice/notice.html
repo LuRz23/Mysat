@@ -1,0 +1,512 @@
+<!doctype html>
+<!-- Source de docs/notice-cupola.pdf. Pour refaire le PDF, depuis ce dossier, avec Chrome 131 ou plus récent :
+     chrome --headless --no-pdf-header-footer --print-to-pdf=../notice-cupola.pdf notice.html
+     Polices : Inter, Inter Display et JetBrains Mono, installées sur l'ordinateur. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cupola — Notice d'utilisation</title>
+<style>
+@page { size: A4; margin: 16mm 17mm 20mm;
+  @bottom-left { content: "Cupola · Notice d'utilisation"; font: 7.5px "Inter", sans-serif; color: #8A8F98; }
+  @bottom-right { content: counter(page); font: 7.5px "Inter", sans-serif; color: #8A8F98; } }
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+:root {
+  --navy: #0E1A2B;
+  --amber: #FFA000;
+  --amber-dark: #B86E00;
+  --amber-tint: #FFF4DE;
+  --ink: #1B1F27;
+  --quiet: #5F6672;
+  --rule: #E3E5E8;
+  --paper: #FFFFFF;
+  --soft: #F5F3EF;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Inter", sans-serif; color: var(--ink); background: var(--paper);
+  font-size: 9.6pt; line-height: 1.5; font-feature-settings: "ss01", "cv11"; }
+p { margin: 0 0 2.4mm; }
+strong { font-weight: 600; }
+code { font-family: "JetBrains Mono", monospace; font-size: 0.9em; background: var(--soft); padding: 0.2mm 1.2mm; border-radius: 1mm; }
+
+/* ---------- Couverture ---------- */
+.cover { height: 297mm; width: 210mm; position: relative; overflow: hidden;
+  background: #D3D6D5; break-after: page; }
+.cover img { position: absolute; left: 50%; top: 6mm; width: 168mm; transform: translateX(-50%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 62% at 50% 46%, #000 62%, transparent 100%); }
+.cover .band { position: absolute; left: 0; right: 0; bottom: 0; height: 84mm; background: var(--navy);
+  color: #fff; padding: 15mm 20mm 0; }
+.cover .band::before { content: ""; position: absolute; left: 20mm; top: 0; width: 26mm; height: 1.6mm; background: var(--amber); }
+.cover .kicker { font-size: 9pt; letter-spacing: 0.28em; text-transform: uppercase; color: var(--amber); font-weight: 600; }
+.cover h1 { font-family: "Inter Display", "Inter", sans-serif; font-size: 54pt; font-weight: 700; letter-spacing: -0.02em;
+  margin: 2mm 0 1mm; line-height: 1; }
+.cover .tagline { font-size: 15pt; font-weight: 300; color: #DDE3EC; margin: 0 0 9mm; }
+.cover .meta { display: flex; justify-content: space-between; font-size: 8.5pt; color: #9AA4B2;
+  border-top: 0.3mm solid #2A3850; padding-top: 3.5mm; }
+
+/* ---------- Chapitres ---------- */
+section.chapter { break-before: auto; }
+section.chapter.newpage { break-before: page; }
+section.chapter.flow { margin-top: 11mm; padding-top: 6mm; border-top: 0.6mm solid var(--navy); }
+.chapter-head { break-after: avoid; }
+.duo img { height: 50mm; object-fit: contain; }
+.chapter-head { display: flex; align-items: baseline; gap: 4mm; margin: 0 0 4mm; padding-top: 1mm; }
+.chapter-head .num { font-family: "Inter Display", "Inter", sans-serif; font-size: 22pt; font-weight: 700;
+  color: var(--amber); line-height: 1; }
+.chapter-head h2 { font-family: "Inter Display", "Inter", sans-serif; font-size: 20pt; font-weight: 700;
+  margin: 0; letter-spacing: -0.01em; color: var(--navy); line-height: 1.1; }
+.lead { font-size: 11.2pt; line-height: 1.45; color: var(--ink); margin-bottom: 4mm; font-weight: 400; }
+h3 { font-size: 11pt; font-weight: 700; color: var(--navy); margin: 5mm 0 2.2mm; break-after: avoid; }
+h3::before { content: ""; display: inline-block; width: 2.4mm; height: 2.4mm; background: var(--amber);
+  border-radius: 50%; margin-right: 2.2mm; vertical-align: 0.3mm; }
+.spacer { height: 9mm; }
+
+figure { margin: 0 0 5mm; break-inside: avoid; }
+figure img { display: block; width: 100%; border-radius: 3mm; }
+figure.banner img { height: 50mm; object-fit: cover; }
+figure.tall img { height: 80mm; object-fit: cover; }
+figcaption { font-size: 7.8pt; color: var(--quiet); margin-top: 1.6mm; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 5mm; break-inside: avoid; }
+.duo figure { margin: 0; }
+.duo img { background: #fff; border: 0.3mm solid var(--rule); }
+
+ul.promises { list-style: none; padding: 0; margin: 2mm 0 0; }
+ul.promises li { padding: 2.6mm 0 2.6mm 7mm; border-top: 0.3mm solid var(--rule); position: relative; break-inside: avoid; }
+ul.promises li::before { content: ""; position: absolute; left: 0; top: 4.1mm; width: 3.4mm; height: 3.4mm;
+  border: 0.5mm solid var(--amber); border-radius: 50%; }
+ul.bullets { padding-left: 5mm; margin: 0 0 3mm; }
+ul.bullets li { margin-bottom: 1.1mm; }
+ul.bullets li::marker { color: var(--amber); }
+
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0 0 1mm; }
+ol.steps > li { counter-increment: step; position: relative; padding: 0 0 2.5mm 11mm; break-inside: avoid; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: -0.4mm; width: 7mm; height: 7mm;
+  border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: 9pt;
+  display: flex; align-items: center; justify-content: center; }
+ol.steps ul { padding-left: 4.5mm; margin: 1.2mm 0 0; color: var(--quiet); }
+ol.steps ul li { margin-bottom: 0.8mm; }
+figure.ecran { float: right; width: 44mm; margin: 0 1mm 2mm 6mm; }
+figure.ecran img { border-radius: 0; }
+figure.ecran figcaption { text-align: center; }
+section.chapter:last-of-type ul.bullets { margin-bottom: 0; }
+table.passe { margin-bottom: 2mm; }
+table.passe td:first-child { width: 18%; }
+table.passe td:last-child { width: 36%; }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 8.4pt; line-height: 1.38; }
+thead { display: table-header-group; }
+th { text-align: left; font-weight: 600; color: var(--navy); font-size: 7.8pt; text-transform: uppercase;
+  letter-spacing: 0.06em; padding: 2mm 2.6mm; border-bottom: 0.6mm solid var(--navy); }
+td { padding: 1.45mm 2.4mm; vertical-align: top; border-bottom: 0.3mm solid var(--rule); }
+tr { break-inside: avoid; }
+td:first-child { font-weight: 600; color: var(--navy); }
+table.modes td:first-child { width: 22%; }
+table.compact td:first-child { width: 32%; }
+.swatch { display: inline-block; width: 3mm; height: 3mm; border-radius: 50%; vertical-align: -0.3mm; margin-right: 1.8mm; }
+
+.callout { background: var(--amber-tint); border-left: 1.2mm solid var(--amber); border-radius: 0 2mm 2mm 0;
+  padding: 3.4mm 4.5mm; margin: 0 0 4mm; break-inside: avoid; }
+.callout p:last-child { margin: 0; }
+.note { font-size: 8.4pt; color: var(--quiet); }
+
+.diagram { margin: 1mm 0 5mm; break-inside: avoid; }
+.diagram svg { width: 100%; height: auto; display: block; }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 4mm 0 5mm; }
+.fact { background: var(--navy); color: #fff; border-radius: 2.5mm; padding: 3.6mm 4mm; }
+.fact b { display: block; font-family: "Inter Display", "Inter", sans-serif; font-size: 17pt; color: var(--amber); line-height: 1.1; }
+.fact span { font-size: 8pt; color: #C9D1DC; }
+
+.back { margin-top: 5mm; padding-top: 3mm; border-top: 0.3mm solid var(--rule); font-size: 8pt; color: var(--quiet);
+  display: flex; justify-content: space-between; break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============ COUVERTURE ============ -->
+<div class="cover">
+  <img src="cupola-photo.webp" alt="Cupola">
+  <div class="band">
+    <div class="kicker">Notice d'utilisation</div>
+    <h1>Cupola</h1>
+    <p class="tagline">Votre fenêtre sur l'orbite</p>
+    <div class="meta"><span>Satellite MTG-I2 · ISS · Soleil · Carte du ciel</span><span>Version 0.1.1 · Mise à jour du 31/12/2026</span></div>
+  </div>
+</div>
+
+<!-- ============ 01 PRÉSENTATION ============ -->
+<section class="chapter">
+  <div class="chapter-head"><span class="num">01</span><h2>Cupola, votre fenêtre sur l'orbite</h2></div>
+  <figure class="banner"><img src="terre.webp" alt="La Terre vue de l'espace" style="object-position: 50% 30%; height: 38mm"></figure>
+  <p class="lead">Cupola est un objet de bureau qui vous montre, en direct, la Terre vue depuis l'orbite géostationnaire, la direction exacte de MTG-I2 dans votre ciel, l'ISS et la région qu'elle survole, mais aussi le Soleil, les éclairs et la Terre vue par quatre satellites.</p>
+  <div class="two-col">
+    <div>
+      <p>Son nom vient de la Cupola, le dôme vitré de la Station spatiale internationale d'où les astronautes regardent la Terre. Ici, la fenêtre est un écran rond de 2,1 pouces, logé dans une maquette de satellite et entouré d'un anneau de 24 LED qui pointe, comme une boussole, vers les objets du ciel.</p>
+      <p>Il a été conçu autour de MTG-I2 (Meteosat-14), satellite météo européen lancé le 27 août 2026 par Ariane 6 (vol VA270) et placé à 9,5° Est.</p>
+    </div>
+    <div>
+      <div class="facts" style="grid-template-columns: 1fr; margin-top: 0">
+        <div class="fact"><b>176°</b><span>Azimut de MTG-I2 depuis Cannes : presque plein sud</span></div>
+        <div class="fact"><b>40°</b><span>Hauteur au-dessus de l'horizon</span></div>
+        <div class="fact"><b>37 800 km</b><span>Distance entre vous et le satellite</span></div>
+      </div>
+    </div>
+  </div>
+  <h3>Ce que Cupola vous promet</h3>
+  <ul class="promises">
+    <li><strong>Voir ce que voient les satellites</strong> : une image de la Terre rafraîchie toutes les 10 minutes, centrée sur votre maison.</li>
+    <li><strong>Savoir où regarder</strong> : l'anneau lumineux pointe vers MTG-I2, le Soleil, la Lune et l'ISS.</li>
+    <li><strong>Ne plus rater l'ISS</strong> : compte à rebours, alerte 5 minutes avant un passage, suivi en direct, et la région qu'elle survole à chaque instant.</li>
+    <li><strong>L'espace en direct</strong> : les canaux de MTG, ses éclairs, le Soleil en six longueurs d'onde, la Terre vue par Meteosat, GOES, Himawari et DSCOVR.</li>
+    <li><strong>Discret dans la pièce</strong> : écran et anneau suivent la lumière ambiante et s'éteignent quand vous éteignez la lumière le soir.</li>
+    <li><strong>Un bel objet, même sans Internet</strong> : la dernière image et les dernières orbites restent en mémoire.</li>
+    <li><strong>Un objet qui grandit</strong> : de nouveaux modes arrivent par mise à jour à distance, sans câble ni manipulation.</li>
+  </ul>
+</section>
+
+<!-- ============ 02 POINTS FORTS ============ -->
+<section class="chapter newpage">
+  <div class="chapter-head"><span class="num">02</span><h2>Points forts</h2></div>
+  <figure class="banner"><img src="ciel.webp" alt="Ciel étoilé sur la côte méditerranéenne" style="object-position: 50% 40%; height: 30mm"></figure>
+  <p class="lead">Huit modes se succèdent d'un tour de couronne, complétés par une veilleuse et une veille de nuit. Dans chacun, l'anneau lumineux montre où se trouve ce que vous regardez (détail au chapitre 07).</p>
+  <table class="modes">
+    <thead><tr><th>Mode</th><th>Ce que vous voyez à l'écran</th></tr></thead>
+    <tbody>
+      <tr><td>Vue par MTG-I1<br><span class="note" style="font-weight:400">mode par défaut</span></td><td>La Terre en vraies couleurs (couche GeoColour d'EUMETSAT), en 3 zooms : disque complet, Europe, France. Un point ambre marque votre maison. L'heure qu'il est en grand, l'heure de l'image en petit. On peut remonter jusqu'à 3 heures en arrière.</td></tr>
+      <tr><td>Mon satellite</td><td>MTG-I2 : azimut, élévation, distance, temps de trajet du signal, jour en orbite, millions de km parcourus, « En plein soleil » ou « Dans l'ombre de la Terre ».</td></tr>
+      <tr><td>ISS</td><td>Compte à rebours du prochain passage, hauteur maximale, directions d'arrivée et de départ, visible ou non à l'œil nu. Pendant le passage : trajectoire, hauteur et direction en direct. Un appui affiche l'équipage.</td></tr>
+      <tr><td>Sous l'ISS</td><td>La région que survole la station : image satellite de jour, lumières des villes de nuit, trace au sol, grandes villes nommées, prochaine ville et prochain lever ou coucher de soleil sous la station. Un appui montre la photo d'un astronaute quand il en existe une.</td></tr>
+      <tr><td>Carte du ciel</td><td>Le ciel au-dessus de vous à l'heure réelle : environ 3 000 étoiles, constellations, Soleil, Lune (avec sa phase), Mercure, Vénus, Mars, Jupiter, Saturne, MTG-I2 fixe et l'ISS en mouvement.</td></tr>
+      <tr><td>Canaux MTG</td><td>Six vues de MTG-I1 : couleurs vraies, infrarouge 10,5 µm, type de nuages, poussières, éclairs sur l'Europe, éclairs sur l'Afrique.</td></tr>
+      <tr><td>Soleil</td><td>Six vues : visible (taches), 171 Å (boucles), 193 Å (couronne), 304 Å (chromosphère), coronographes C2 et C3, par SDO (NASA) et SOHO (ESA/NASA).</td></tr>
+      <tr><td>Terres</td><td>La Terre entière vue par Meteosat (0°), GOES-19 (75° Ouest), Himawari-9 (141° Est) et DSCOVR, à 1,5 million de km.</td></tr>
+    </tbody>
+  </table>
+  <h3>Et aussi</h3>
+  <ul class="bullets">
+    <li><strong>Une seule règle pour tout piloter</strong> : tourner change de mode, appuyer agit dans le mode, un appui long revient en arrière. Une consigne à l'écran rappelle ce que fait un appui.</li>
+    <li><strong>Alerte ISS automatique</strong> : 5 minutes avant un passage visible, Cupola affiche l'ISS, puis revient seul.</li>
+    <li><strong>Luminosité automatique</strong> : un capteur dans le socle ajuste l'écran et l'anneau à l'éclairage de la pièce.</li>
+    <li><strong>Veilleuse</strong> : lumière chaude sur l'anneau, écran presque noir, extinction douce après 30 minutes (réglable).</li>
+    <li><strong>Veille de nuit</strong> : de 22 h à 7 h par défaut, une fois la lumière de la pièce éteinte ; un geste rallume une minute.</li>
+    <li><strong>Mises à jour à distance sécurisées</strong> : signées, testées au démarrage, avec retour automatique à la version précédente en cas de problème.</li>
+    <li><strong>Page de réglages</strong> sur <code>http://cupola.local</code>, protégée par un mot de passe affiché sur l'objet. <strong>Interface en français</strong>, sauf la page qui règle le Wi-Fi.</li>
+  </ul>
+</section>
+
+<!-- ============ 03 COMPOSITION ============ -->
+<section class="chapter newpage">
+  <div class="chapter-head"><span class="num">03</span><h2>Ce qui compose votre Cupola</h2></div>
+  <p class="lead">Cupola a la forme d'une maquette de satellite : un corps octogonal gris porte à l'avant l'écran rond tactile, sa couronne et l'anneau lumineux, avec deux panneaux solaires bleu nuit et une tuyère à l'arrière. Le tout est monté sur une fourche et un socle hexagonal, qui abrite le capteur de lumière. Un seul cordon, attaché à l'objet, le relie à un chargeur USB.</p>
+  <div class="duo">
+    <figure><img src="module-face.jpg" alt="Module écran rond, vue de face"><figcaption>Le module écran rond 2,1" et sa couronne, de face (photo fabricant, interface de démonstration).</figcaption></figure>
+    <figure><img src="module-profil.jpg" alt="Module écran rond, vue de profil"><figcaption>Le même module de profil : la couronne métallique tourne autour de l'écran.</figcaption></figure>
+  </div>
+  <table class="compact">
+    <thead><tr><th>Élément</th><th>Détail</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td>Boîtier satellite</td><td>Imprimé en 3D : corps octogonal, deux panneaux solaires, tuyère, fourche et socle hexagonal</td><td>Abrite l'électronique ; le socle reçoit le cordon et le capteur de lumière</td></tr>
+      <tr><td>Cœur et écran</td><td>MaTouch ESP32-S3 Rotary 2,1" (Makerfabs MTE21RO) : écran IPS rond 480 × 480, tactile, flash 16 Mo, PSRAM 8 Mo</td><td>Affichage, calculs d'orbites, connexion Wi-Fi</td></tr>
+      <tr><td>Couronne</td><td>Molette crantée avec bouton d'appui, autour de l'écran</td><td>Changer de mode, agir dans le mode, revenir en arrière</td></tr>
+      <tr><td>Anneau lumineux</td><td>24 LED NeoPixel (Adafruit 1586), Ø 66 mm, luminosité plafonnée à 30 %</td><td>Boussole lumineuse : montre la direction des objets du ciel</td></tr>
+      <tr><td>Capteur de lumière</td><td>VEML7700 (Adafruit 4162), derrière une fenêtre du socle</td><td>Adapte écran et anneau à la pièce, déclenche la veille de nuit</td></tr>
+      <tr><td>Alimentation</td><td>Cordon USB-A vers USB-C attaché à l'objet, chargeur USB 5 V / 3 A</td><td>Alimente l'écran et l'anneau par une seule prise</td></tr>
+      <tr><td>Horloge sauvegardée (option)</td><td>Module RTC DS3231 avec pile, non monté d'origine</td><td>S'il est ajouté, garde l'heure exacte sans réseau</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Consommation estimée : environ 0,3 à 0,5 A pour la carte et 0,45 A pour l'anneau au maximum, soit moins de 1 A sur les 3 A du chargeur.</p>
+  <p class="note">Crédits : illustrations de la notice générées par IA ; photos du module écran : Makerfabs.</p>
+</section>
+
+<!-- ============ 04 COMMENT ÇA MARCHE ============ -->
+<section class="chapter newpage">
+  <div class="chapter-head"><span class="num">04</span><h2>Comment ça marche</h2></div>
+  <p class="lead">Cupola ne reçoit d'Internet que l'essentiel : les images, les orbites, l'heure et ses mises à jour. Tout le reste est calculé dans l'objet, ce qui lui permet de rester vivant hors ligne.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="13">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9AA0A8"/></marker></defs>
+      <g fill="none" stroke="#9AA0A8" stroke-width="1.25">
+        <path d="M244 72H270"/><path d="M244 140H270"/><path d="M244 208H270"/><path d="M244 276H270"/><path d="M244 344H270"/>
+        <path d="M270 72V344"/><path d="M270 208H296" marker-end="url(#a)"/>
+        <path d="M512 208H534"/><path d="M534 164V252"/><path d="M534 164H556" marker-end="url(#a)"/><path d="M534 252H556" marker-end="url(#a)"/>
+        <path d="M404 300V268" marker-end="url(#a)"/>
+      </g>
+      <text x="24" y="34" font-size="11.5" fill="#5F6672" letter-spacing="1.2">SUR INTERNET</text>
+      <text x="308" y="138" font-size="11.5" fill="#5F6672" letter-spacing="1.2">DANS L'OBJET</text>
+      <text x="568" y="118" font-size="11.5" fill="#5F6672" letter-spacing="1.2">CE QUE VOUS VOYEZ</text>
+      <g fill="#fff" stroke="#C9CDD2" stroke-width="1.25">
+        <rect x="24" y="44" width="220" height="56" rx="8"/><rect x="24" y="112" width="220" height="56" rx="8"/>
+        <rect x="24" y="180" width="220" height="56" rx="8"/><rect x="24" y="248" width="220" height="56" rx="8"/>
+        <rect x="24" y="316" width="220" height="56" rx="8"/>
+        <rect x="296" y="300" width="216" height="72" rx="8"/>
+        <rect x="556" y="128" width="180" height="72" rx="8"/><rect x="556" y="216" width="180" height="72" rx="8"/>
+      </g>
+      <rect x="296" y="148" width="216" height="120" rx="8" fill="#0E1A2B"/>
+      <g font-weight="600" fill="#0E1A2B">
+        <text x="36" y="68">Images Terre et Soleil</text><text x="36" y="136">Orbite de l'ISS</text>
+        <text x="36" y="204">Équipage et photos</text><text x="36" y="272">Heure exacte</text>
+        <text x="36" y="340">Mises à jour signées</text>
+        <text x="308" y="324">Vos gestes</text>
+        <text x="568" y="152">Écran rond</text><text x="568" y="240">Anneau de 24 LED</text>
+      </g>
+      <g font-size="11.5" fill="#5F6672">
+        <text x="36" y="84">EUMETSAT, NASA, NOAA, JMA</text><text x="36" y="152">Celestrak, une fois par jour</text>
+        <text x="36" y="220">Open Notify, photos NASA</text><text x="36" y="288">Internet (NTP) ou pile RTC</text>
+        <text x="36" y="356">xmasat.web.app, toutes les 6 h</text>
+        <text x="308" y="340">Couronne, écran tactile</text><text x="308" y="356">page cupola.local</text>
+        <text x="568" y="168">Terre, satellite, ISS,</text><text x="568" y="184">ciel, Soleil, éclairs</text>
+        <text x="568" y="256">Pointe vers MTG-I2,</text><text x="568" y="272">Soleil, Lune et ISS</text>
+      </g>
+      <text x="308" y="172" font-weight="600" fill="#FFA000">Cupola · ESP32-S3</text>
+      <g font-size="11.5" fill="#E6EAF0">
+        <text x="308" y="188">Calcule les orbites (SGP4)</text><text x="308" y="204">Soleil, Lune et planètes</text>
+        <text x="308" y="220">Direction de MTG-I2</text><text x="308" y="236">Suit la lumière de la pièce</text>
+        <text x="308" y="252">Fonctionne hors ligne</text>
+      </g>
+    </svg>
+  </div>
+  <div class="two-col">
+    <div>
+      <h3 style="margin-top:0">La Terre vue d'en haut</h3>
+      <p>Toutes les 10 minutes, Cupola demande à EUMETSAT trois images de 480 × 480 pixels : le disque complet, l'Europe (28° de latitude de haut) et la France (11°), centrées sur votre maison. Elles arrivent avec 20 à 30 minutes de retard, et les 3 dernières heures restent consultables.</p>
+      <h3>Votre satellite</h3>
+      <p>MTG-I2 est géostationnaire : il reste au même point du ciel. Cupola calcule sa direction à partir de sa longitude (9,5° E) et de votre position, et prévoit ses passages dans l'ombre de la Terre, autour des équinoxes.</p>
+      <h3>L'ISS</h3>
+      <p>Une fois par jour, Cupola récupère l'orbite de l'ISS, puis calcule lui-même son prochain passage avec SGP4, le modèle des agences spatiales. Un passage est visible quand l'ISS est éclairée alors que votre ciel est sombre.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Sous l'ISS</h3>
+      <p>Toutes les 2 minutes, Cupola demande à la NASA (service GIBS) une image d'environ 2 700 km de haut, centrée là où sera la station une minute plus tard. Ce ne sont pas des photos prises depuis la station, sauf les photos d'astronautes, issues des archives de la NASA.</p>
+      <h3>Les images en direct</h3>
+      <p>Canaux MTG, Soleil et Terres ne téléchargent que la vue affichée, une à la fois, et rien quand aucun de ces modes n'est à l'écran.</p>
+      <h3>L'anneau, une boussole</h3>
+      <p>Chaque direction est convertie en position sur les 24 LED, soit une LED tous les 15°. Un objet situé entre deux LED les allume toutes les deux, pour un déplacement fluide.</p>
+      <h3>La lumière de la pièce</h3>
+      <p>Le capteur mesure la lumière environ une fois par seconde. L'écran et l'anneau sont au maximum à partir de 400 lux ; en dessous de 3 lux, la pièce est considérée dans le noir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 MISE EN ROUTE ============ -->
+<section class="chapter newpage">
+  <div class="chapter-head"><span class="num">05</span><h2>Mise en route</h2></div>
+  <p class="lead">Comptez cinq minutes : on branche, on scanne un QR code avec son téléphone, on oriente l'anneau une fois pour toutes.</p>
+  <div class="callout"><p><strong>Mise à jour du 31/12/2026 (version 0.1.1) : correction d'une faille de sécurité.</strong> Le réseau de réglage de Cupola était ouvert à tous : quelqu'un à portée pouvait prendre la main sur l'objet. Il a maintenant un mot de passe, neuf à chaque fois. Avec le QR code, rien ne change pour vous. Un objet resté en 0.1.0 (menu « Réseau ») garde la faille et suit l'ancienne notice.</p></div>
+  <figure class="ecran"><img src="ecran-bonjour.webp" alt="Écran « Bonjour ! » : un QR code, le nom du réseau et son mot de passe"><figcaption>Exemple. Utilisez le code et le mot de passe de votre écran.</figcaption></figure>
+  <ol class="steps">
+    <li><strong>Placez Cupola</strong> à son emplacement définitif, à plat, loin d'une source de chaleur. Laissez dégagée la petite fenêtre du capteur de lumière, sur le socle.</li>
+    <li><strong>Branchez</strong> la prise USB du cordon attaché à l'objet sur le chargeur 5 V / 3 A, puis le chargeur à une prise. L'écran affiche « Bonjour ! », un QR code et un mot de passe ; un point bleu tourne sur l'anneau.</li>
+    <li><strong>Scannez le QR code</strong> avec l'appareil photo de votre téléphone et acceptez de rejoindre le réseau <code>Cupola-XXXX</code>. Le code contient le mot de passe : rien à taper. La page de réglage s'ouvre seule.
+      <ul><li><strong>Sans QR code</strong> : dans les réglages Wi-Fi de l'appareil, choisissez <code>Cupola-XXXX</code> et tapez le mot de passe affiché sous le code, tirets compris.</li><li>Si la page ne s'ouvre pas, allez sur <code>http://192.168.4.1</code> depuis le même appareil.</li></ul></li>
+    <li><strong>Choisissez votre Wi-Fi.</strong> La page est en anglais : touchez « Configure WiFi », puis le nom de votre réseau (Cupola ne voit que le Wi-Fi 2,4 GHz). Tapez le mot de passe de votre box dans « Password », puis touchez « Save ». L'écran « Bonjour ! » disparaît en moins d'une minute.
+      <ul><li>S'il reste affiché, le mot de passe de la box est sans doute mal tapé : recommencez à l'étape 3.</li></ul></li>
+    <li><strong>Patientez deux minutes</strong> : l'heure se règle seule par Internet, les trois vues de la Terre et les orbites de l'ISS se téléchargent.</li>
+    <li><strong>Relevez le mot de passe de l'objet</strong> : appui long sur la couronne, puis « Réseau ». Notez-le : celui-là ne change pas, et il sert à modifier les réglages depuis un ordinateur.</li>
+    <li><strong>Orientez l'anneau</strong> (une seule fois) :
+      <ul>
+        <li>Repérez la LED n° 0, celle située du côté des fils d'arrivée.</li>
+        <li>Avec la boussole de votre téléphone, relevez sa direction (0° = nord, 90° = est, 180° = sud).</li>
+        <li>Saisissez-la dans « Direction de la LED 0 » sur <code>http://cupola.local</code>, puis « Enregistrer ».</li>
+        <li>Contrôle : en mode « Mon satellite », la LED ambre doit pointer presque plein sud (176°).</li>
+      </ul></li>
+  </ol>
+  <h3 style="margin-top: 1mm">Trois mots de passe, à ne pas confondre</h3>
+  <table class="passe">
+    <thead><tr><th>Celui de</th><th>Où le lire</th><th>À quoi il sert</th></tr></thead>
+    <tbody>
+      <tr><td><code>Cupola-XXXX</code></td><td>Écran « Bonjour ! ». Neuf à chaque fois.</td><td>Relier votre téléphone à Cupola</td></tr>
+      <tr><td>Votre box</td><td>Sur la box, ou sur le papier livré avec.</td><td>Relier Cupola à Internet</td></tr>
+      <tr><td>L'objet</td><td>Menu rapide → « Réseau ». Toujours le même.</td><td>Changer les réglages sur <code>cupola.local</code></td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin: 0">Le Wi-Fi et tous les réglages sont conservés en mémoire : après une coupure de courant, Cupola se reconnecte seul.</p>
+</section>
+
+<!-- ============ 06 RÉGLAGES ============ -->
+<section class="chapter newpage">
+  <div class="chapter-head"><span class="num">06</span><h2>Réglages</h2></div>
+  <p class="lead">Cupola se règle à deux endroits : le menu rapide sur l'objet pour les gestes du quotidien, et la page <code>http://cupola.local</code> pour tout le reste.</p>
+  <h3>Le menu rapide (sur l'objet)</h3>
+  <p>Appui long (environ une seconde) sur la couronne pour l'ouvrir, quand aucun mode n'est pris en main. Tournez pour choisir, appuyez pour valider. Il se referme seul après 20 secondes sans action.</p>
+  <table class="compact">
+    <thead><tr><th>Entrée</th><th>Effet</th></tr></thead>
+    <tbody>
+      <tr><td>Luminosité</td><td>Appuyez, tournez pour régler par pas d'environ 5 %, appuyez pour enregistrer.</td></tr>
+      <tr><td>Mettre en veille</td><td>Éteint écran et anneau jusqu'à la prochaine action.</td></tr>
+      <tr><td>Veilleuse</td><td>Allume la lumière chaude de l'anneau (voir Utilisation).</td></tr>
+      <tr><td>Réseau</td><td>Affiche le Wi-Fi, l'adresse, l'identifiant <code>cupola</code>, le mot de passe de l'objet et la version.</td></tr>
+      <tr><td>Changer de Wi-Fi</td><td>Après confirmation, rouvre l'écran « Bonjour ! », avec un QR code et un mot de passe neufs, pour choisir un autre réseau.</td></tr>
+      <tr><td>Fermer</td><td>Referme le menu.</td></tr>
+    </tbody>
+  </table>
+  <h3>La page cupola.local (depuis un ordinateur ou un téléphone)</h3>
+  <p>Ouvrez <code>http://cupola.local</code> depuis un appareil connecté au même Wi-Fi (ou l'adresse affichée dans « Réseau »). La page montre l'état de l'objet, ses réglages, des actions et un journal. Pour enregistrer, le navigateur demande l'identifiant <code>cupola</code> et le mot de passe affiché sur l'objet. Une valeur hors limites est refusée sans rien modifier.</p>
+  <table>
+    <thead><tr><th>Réglage</th><th>Par défaut</th><th>Plage</th><th>À quoi ça sert</th></tr></thead>
+    <tbody>
+      <tr><td>Latitude, longitude (°)</td><td>43,5528 / 7,0174 (Cannes)</td><td>±90 / ±180</td><td>Votre position : point sur la carte, directions, passages de l'ISS.</td></tr>
+      <tr><td>Altitude (m)</td><td>25</td><td>−500 à 9 000</td><td>Affine les calculs de passage.</td></tr>
+      <tr><td>Longitude de MTG-I2 (° Est)</td><td>9,5</td><td>±180</td><td>Position du satellite, si elle change après la mise en service.</td></tr>
+      <tr><td>Direction de la LED 0 (°)</td><td>0</td><td>0 à 360</td><td>Cale l'anneau sur le nord de votre pièce.</td></tr>
+      <tr><td>Anneau numéroté dans le sens horaire</td><td>coché</td><td>oui / non</td><td>À décocher si les LED tournent dans le mauvais sens.</td></tr>
+      <tr><td>Luminosité de l'anneau</td><td>76</td><td>0 à 76</td><td>76 = 30 %, plafond de confort et de consommation.</td></tr>
+      <tr><td>Luminosité de l'écran</td><td>200</td><td>10 à 255</td><td>Luminosité de jour.</td></tr>
+      <tr><td>Suivre la lumière de la pièce</td><td>coché</td><td>oui / non</td><td>Avec le capteur : écran et anneau baissent dans une pièce sombre, et la veille de nuit attend que la lumière soit éteinte. Décoché, les luminosités restent fixes.</td></tr>
+      <tr><td>Veille nuit : début / fin (heure)</td><td>22 / 7</td><td>0 à 23</td><td>Plage d'extinction, peut enjamber minuit. Même heure au début et à la fin = pas de veille.</td></tr>
+      <tr><td>Écran la nuit</td><td>0 (éteint)</td><td>0 à 255</td><td>Garder un écran très faible la nuit ; l'anneau, lui, est toujours éteint.</td></tr>
+      <tr><td>Retour au mode par défaut (s)</td><td>300</td><td>30 à 3 600</td><td>Après ce délai sans action, retour à « Vue par MTG-I1 ».</td></tr>
+      <tr><td>Durée de la veilleuse (min)</td><td>30</td><td>5 à 180</td><td>Durée avant extinction douce.</td></tr>
+      <tr><td>ISS : seulement les passages visibles</td><td>décoché</td><td>oui / non</td><td>Ne compter que les passages où l'ISS est éclairée dans un ciel sombre (recherche sur 14 jours).</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Actions de la page :</strong> « Chercher une mise à jour », « Redémarrer », « Oublier le Wi-Fi » (il faudra repasser par le QR code).</p>
+  <p><strong>État affiché :</strong> version, temps depuis le démarrage, heure, Wi-Fi et force du signal, adresse, mémoire libre, lumière ambiante en lux, heure de la dernière image, prochain passage de l'ISS (visible ou non), adresse des mises à jour, puis le journal des événements.</p>
+</section>
+
+<!-- ============ 07 UTILISATION ============ -->
+<section class="chapter flow">
+  <div class="chapter-head"><span class="num">07</span><h2>Utilisation au quotidien</h2></div>
+  <figure class="banner"><img src="iss.webp" alt="Passage de l'ISS au-dessus d'une maison provençale" style="object-position: 50% 30%"></figure>
+  <p class="lead">Une seule règle, comme sur une montre : tourner la couronne change de mode, appuyer agit dans le mode, un appui long revient en arrière. L'écran tactile suit la même règle : toucher vaut un appui, balayer vaut un tour de couronne.</p>
+  <h3>La prise en main</h3>
+  <div class="callout"><p>Dans la vue Terre et dans les modes Canaux MTG, Soleil et Terres, le premier appui <strong>prend en main</strong> le mode : un cadre ambre entoure l'écran, et une consigne dit ce que font la couronne et l'appui, avec « Appui long : retour » en dessous. La couronne agit alors dans le mode (remonter le temps, choisir la vue) au lieu de changer de mode. <strong>Un appui long, ou 20 secondes sans y toucher, rend la main</strong> : le cadre s'éteint et la couronne change de nouveau de mode.</p></div>
+  <h3>Les gestes</h3>
+  <table class="compact">
+    <thead><tr><th>Geste</th><th>Effet</th></tr></thead>
+    <tbody>
+      <tr><td>Tourner la couronne</td><td>Mode suivant ou précédent : Vue par MTG-I1 → Mon satellite → ISS → Sous l'ISS → Carte du ciel → Canaux MTG → Soleil → Terres. Pendant une prise en main, agit dans le mode.</td></tr>
+      <tr><td>Appui court sur la couronne</td><td>Action du mode en cours. En arrivant sur un mode, une consigne ambre la rappelle quelques secondes.</td></tr>
+      <tr><td>Appui long (environ 1 s)</td><td>Pendant une prise en main : la quitte. Sinon : ouvre ou ferme le menu rapide.</td></tr>
+      <tr><td>Toucher brièvement l'écran</td><td>Comme un appui court.</td></tr>
+      <tr><td>Balayer l'écran</td><td>De gauche à droite ou l'inverse : comme un tour de couronne.</td></tr>
+      <tr><td>Glisser le doigt sur une vue zoomée</td><td>Europe ou France : déplace l'image ; elle se recharge autour du nouveau centre.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Sans action pendant 5 minutes, Cupola revient de lui-même à « Vue par MTG-I1 ». Quand l'écran est en veille, le premier geste ne fait que le rallumer, sans changer de mode ni agir.</p>
+  <h3>Mode par mode</h3>
+  <table>
+    <thead><tr><th>Mode</th><th>Appui court</th><th>Pendant la prise en main</th><th>Bon à savoir</th></tr></thead>
+    <tbody>
+      <tr><td>Vue par MTG-I1</td><td>Prend la main (cadre ambre).</td><td>Tourner : recule ou avance de 10 min par cran, jusqu'à 3 h. Appuyer : zoom suivant (disque, Europe, France). Appui long ou 20 s : retour au direct.</td><td>L'heure qu'il est en grand, l'heure de l'image en petit. Une vue déplacée revient sur la maison après 2 minutes.</td></tr>
+      <tr><td>Mon satellite</td><td>—</td><td>—</td><td>Un repère au bord de l'écran montre la direction de MTG-I2, nord en haut, comme sur l'anneau.</td></tr>
+      <tr><td>ISS</td><td>Affiche l'équipage ; second appui ou 15 s pour revenir.</td><td>—</td><td>Pendant un passage : trajectoire, hauteur, direction et temps restant.</td></tr>
+      <tr><td>Sous l'ISS</td><td>Quand « Appuyer : photo d'astronaute » s'affiche, montre la photo ; second appui ou 60 s pour revenir.</td><td>—</td><td>Image renouvelée toutes les 2 minutes. De nuit au sol, les lumières des villes.</td></tr>
+      <tr><td>Carte du ciel</td><td>Affiche ou masque les constellations.</td><td>—</td><td>Zénith au centre, horizon au bord, nord en haut, est à droite (posé sur le bureau). Redessinée chaque minute.</td></tr>
+      <tr><td>Canaux MTG, Soleil, Terres</td><td>Prend la main (cadre ambre).</td><td>Tourner : vue suivante ou précédente, l'anneau montre laquelle par arcs. Appuyer, appui long ou 20 s : rend la main.</td><td>Pastilles des vues, l'affichée en ambre. « Mise à jour... » pendant le téléchargement. Un canal visible est noir la nuit : l'écran le dit.</td></tr>
+    </tbody>
+  </table>
+  <h3>Ce que dit l'anneau</h3>
+  <table class="compact">
+    <thead><tr><th>Couleur ou effet</th><th>Signification</th></tr></thead>
+    <tbody>
+      <tr><td><span class="swatch" style="background:#FFA000"></span>Ambre qui respire</td><td>Direction de MTG-I2. S'éteint quand le satellite passe dans l'ombre de la Terre (autour des équinoxes).</td></tr>
+      <tr><td><span class="swatch" style="background:#E5C25A"></span>Doré</td><td>Direction du Soleil.</td></tr>
+      <tr><td><span class="swatch" style="background:#E9EAF0;border:0.3mm solid #C9CDD2"></span>Blanc doux</td><td>Direction de la Lune (carte du ciel).</td></tr>
+      <tr><td><span class="swatch" style="background:#5B8DEF"></span>Bleu qui se remplit</td><td>Remontée dans le temps (vue Terre) ou dernière heure avant un passage de l'ISS.</td></tr>
+      <tr><td><span class="swatch" style="background:#5B8DEF"></span>Bleu qui respire</td><td>Alerte : un passage visible de l'ISS commence dans moins de 5 minutes.</td></tr>
+      <tr><td><span class="swatch" style="background:#78A6FF"></span>Point bleu</td><td>L'ISS : pendant un passage (plus elle est haute, plus la LED brille) et dans le mode Sous l'ISS.</td></tr>
+      <tr><td><span class="swatch" style="background:#3B6FD6"></span>Point bleu qui tourne lentement</td><td>Attente de configuration Wi-Fi.</td></tr>
+      <tr><td><span class="swatch" style="background:#FFA000;opacity:.55"></span>Un arc allumé</td><td>Canaux MTG, Soleil, Terres : la vue choisie parmi celles du mode.</td></tr>
+      <tr><td><span class="swatch" style="background:#C8B4FF"></span>Scintillements mauves</td><td>Vues des éclairs : direction réelle des orages vus de chez vous.</td></tr>
+      <tr><td><span class="swatch" style="background:linear-gradient(90deg,#FF9614,#FF3214,#3270FF)"></span>Couleur qui respire</td><td>Mode Soleil : la couleur de la longueur d'onde affichée ; une LED blanche montre le Soleil s'il est levé.</td></tr>
+      <tr><td><span class="swatch" style="background:#96BEFF"></span>Points répartis sur le tour</td><td>Mode Terres : chaque satellite à sa longitude sur l'équateur, celui affiché pulse.</td></tr>
+      <tr><td><span class="swatch" style="background:#FF6E19"></span>Orange chaud</td><td>Veilleuse.</td></tr>
+    </tbody>
+  </table>
+  <h3>Lumière, veilleuse, veille et nuit</h3>
+  <ul class="bullets">
+    <li><strong>Luminosité automatique</strong> : le capteur du socle baisse l'écran et l'anneau quand la pièce s'assombrit et les remonte au jour, sans suivre les petites variations. Désactivable sur <code>cupola.local</code>.</li>
+    <li><strong>Veilleuse</strong> : menu rapide → « Veilleuse ». L'anneau diffuse une lumière chaude qui respire très lentement, l'écran affiche le temps restant. Tournez la couronne pour allonger ou raccourcir par pas de 5 minutes ; appuyez pour éteindre. Elle s'éteint en douceur pendant la dernière minute, et n'est jamais interrompue par une alerte ISS.</li>
+    <li><strong>Mettre en veille</strong> : menu rapide → « Mettre en veille ». Tout s'éteint jusqu'au prochain geste.</li>
+    <li><strong>Veille nuit</strong> : de 22 h à 7 h par défaut, écran et anneau s'éteignent. Avec le capteur, la veille n'arrive qu'une fois la lumière de la pièce éteinte (moins de 3 lux). Un geste les rallume pendant une minute.</li>
+  </ul>
+  <h3>Alerte ISS</h3>
+  <div class="callout"><p>Quand un passage visible à l'œil nu approche, Cupola bascule seul sur l'écran ISS 5 minutes avant le lever, suit le passage, puis revient au mode précédent. Sortez regarder dans la direction indiquée : l'ISS apparaît comme une étoile brillante qui traverse le ciel sans clignoter.</p></div>
+</section>
+
+<!-- ============ 08 DÉPANNAGE ============ -->
+<section class="chapter flow">
+  <div class="chapter-head"><span class="num">08</span><h2>Dépannage</h2></div>
+  <p class="lead">La plupart des messages sont des attentes normales qui disparaissent seules ; le journal de <code>cupola.local</code> dit précisément ce qui bloque.</p>
+  <table>
+    <thead><tr><th>Vous voyez</th><th>Ce que ça veut dire</th><th>Que faire</th></tr></thead>
+    <tbody>
+      <tr><td>« Bonjour ! » et un QR code</td><td>Aucun Wi-Fi connu ou joignable.</td><td>Scannez le QR code et choisissez un réseau 2,4 GHz (voir Mise en route). Si votre box redémarrait, attendez qu'elle soit prête, puis débranchez et rebranchez Cupola.</td></tr>
+      <tr><td>Le téléphone refuse le mot de passe du réseau <code>Cupola-XXXX</code></td><td>Il est neuf à chaque ouverture de l'écran « Bonjour ! », et ses tirets comptent.</td><td>Taper celui qui est affiché en ce moment, ou scanner le QR code.</td></tr>
+      <tr><td>Un cadre ambre, la couronne ne change plus de mode</td><td>Le mode est pris en main : la couronne agit dedans.</td><td>Appui long, ou attendre 20 secondes.</td></tr>
+      <tr><td>« Image en attente... »</td><td>Première image pas encore reçue ; le serveur EUMETSAT est parfois lent (jusqu'à 90 s).</td><td>Attendre deux minutes. Si ça dure, lire le journal.</td></tr>
+      <tr><td>« Mise à jour... » sur une image</td><td>Canaux MTG, Soleil ou Terres : la nouvelle vue se télécharge, l'ancienne reste affichée.</td><td>Attendre quelques secondes.</td></tr>
+      <tr><td>« Hors ligne »</td><td>Sous l'ISS ou photo d'astronaute : pas de réseau pour charger l'image.</td><td>Vérifier le Wi-Fi.</td></tr>
+      <tr><td>« En attente de l'heure »</td><td>Pas d'heure exacte : ni Internet, ni horloge sauvegardée.</td><td>Vérifier le Wi-Fi.</td></tr>
+      <tr><td>« En attente des données orbitales »</td><td>Les orbites de l'ISS (Celestrak) ne sont pas encore arrivées.</td><td>Nouvel essai automatique toutes les 10 minutes.</td></tr>
+      <tr><td>« Mise à jour — Ne pas débrancher »</td><td>Installation d'une nouvelle version.</td><td>Ne rien toucher ; redémarrage automatique.</td></tr>
+      <tr><td>Écran et anneau éteints</td><td>Veille nuit, ou « Mettre en veille ».</td><td>Un geste les rallume. Sinon, vérifier le chargeur.</td></tr>
+      <tr><td>Écran trop sombre, ou pas de veille la nuit</td><td>Le capteur de lumière est masqué, ou la pièce reste éclairée.</td><td>Dégager la fenêtre du socle ; ou décocher « Suivre la lumière de la pièce ».</td></tr>
+      <tr><td>La LED ambre ne pointe pas vers le sud</td><td>Anneau mal orienté.</td><td>Corriger « Direction de la LED 0 » ; si elle tourne à l'envers, décocher le sens horaire.</td></tr>
+      <tr><td><code>cupola.local</code> ne s'ouvre pas</td><td>Certains appareils ne reconnaissent pas ce nom.</td><td>Taper l'adresse IP affichée dans menu rapide → « Réseau ».</td></tr>
+      <tr><td>« Mot de passe refusé »</td><td>Identifiant ou mot de passe erroné.</td><td>Identifiant <code>cupola</code>, mot de passe lu dans menu rapide → « Réseau ».</td></tr>
+      <tr><td>« Refusé : une valeur est hors limites »</td><td>Un réglage sort de sa plage.</td><td>Corriger la valeur (plages dans Réglages) ; rien n'a été modifié.</td></tr>
+      <tr><td>« Mémoire insuffisante » (carte du ciel)</td><td>La carte n'a pas pu réserver sa mémoire.</td><td>Redémarrer depuis la page.</td></tr>
+      <tr><td>Vous changez de box ou de mot de passe Wi-Fi</td><td>L'ancien réseau est mémorisé.</td><td>Menu rapide → « Changer de Wi-Fi » → « Oui, reconfigurer ».</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><p><strong>Cupola se protège seul.</strong> Si l'interface se fige plus de 30 secondes, l'objet redémarre. Si une mise à jour ne parvient pas à se valider dans les 10 minutes, il revient tout seul à la version précédente. Sans Internet, il garde la dernière image et continue de calculer les orbites.</p></div>
+  <p class="note"><strong>L'équipage de l'ISS</strong> vient d'un service public (Open Notify) qui peut avoir du retard sur les rotations d'équipage.</p>
+</section>
+
+<!-- ============ 09 CARACTÉRISTIQUES ============ -->
+<section class="chapter newpage">
+  <div class="chapter-head"><span class="num">09</span><h2>Caractéristiques techniques et sécurité</h2></div>
+  <table class="compact">
+    <thead><tr><th>Caractéristique</th><th>Valeur</th></tr></thead>
+    <tbody>
+      <tr><td>Processeur, réseau</td><td>ESP32-S3 double cœur (réseau sur un cœur, interface sur l'autre), Wi-Fi 2,4 GHz</td></tr>
+      <tr><td>Mémoire</td><td>Flash 16 Mo (deux emplacements de firmware), PSRAM 8 Mo</td></tr>
+      <tr><td>Écran</td><td>IPS rond 2,1", 480 × 480 pixels, tactile capacitif</td></tr>
+      <tr><td>Anneau</td><td>24 LED RGB WS2812B, Ø 66 mm, plafonnées à 30 %</td></tr>
+      <tr><td>Capteur de lumière</td><td>VEML7700, mesure environ une fois par seconde</td></tr>
+      <tr><td>Alimentation</td><td>5 V par cordon USB attaché, chargeur 3 A, consommation inférieure à 1 A</td></tr>
+      <tr><td>Horloge</td><td>Heure Internet (fr.pool.ntp.org), fuseau Europe/Paris ; module RTC DS3231 en option</td></tr>
+      <tr><td>Calcul d'orbites</td><td>SGP4 embarqué, prochain passage de l'ISS recalculé après chaque passage</td></tr>
+      <tr><td>Version du logiciel</td><td>0.1.1, du 31/12/2026. Celle de votre objet : menu rapide → « Réseau ».</td></tr>
+    </tbody>
+  </table>
+  <h3>D'où viennent les données</h3>
+  <table>
+    <thead><tr><th>Donnée</th><th>Source</th><th>Fréquence</th></tr></thead>
+    <tbody>
+      <tr><td>Vue par MTG-I1</td><td>EUMETSAT, EUMETView (passera sur MTG-I2 quand ses images seront publiques)</td><td>Toutes les 10 minutes ; nouvel essai après 1 minute en cas d'échec</td></tr>
+      <tr><td>Canaux MTG et éclairs</td><td>EUMETSAT (FCI et Lightning Imager de MTG-I1)</td><td>Vue affichée, toutes les 10 minutes</td></tr>
+      <tr><td>Soleil</td><td>NASA SDO, ESA/NASA SOHO</td><td>Vue affichée, toutes les 15 minutes</td></tr>
+      <tr><td>Terres</td><td>EUMETSAT, NOAA (GOES-19), JMA (Himawari-9), NASA (DSCOVR/EPIC)</td><td>Vue affichée, toutes les 10 minutes</td></tr>
+      <tr><td>Sous l'ISS</td><td>NASA GIBS (vue de jour, lumières nocturnes)</td><td>Toutes les 2 minutes, quand le mode est affiché</td></tr>
+      <tr><td>Photos d'astronautes</td><td>NASA Johnson Space Center</td><td>À la demande</td></tr>
+      <tr><td>Orbite de l'ISS</td><td>Celestrak</td><td>Une fois par jour</td></tr>
+      <tr><td>Équipage de l'ISS</td><td>Open Notify</td><td>Une fois par jour ; nouvel essai après 30 minutes</td></tr>
+      <tr><td>Étoiles et planètes</td><td>Calculés dans l'objet</td><td>Carte redessinée chaque minute</td></tr>
+      <tr><td>Mises à jour</td><td>xmasat.web.app</td><td>Toutes les 6 heures, ou à la demande</td></tr>
+    </tbody>
+  </table>
+  <h3>Sécurité et bonnes pratiques</h3>
+  <div class="two-col" style="gap: 8mm; font-size: 8.6pt">
+    <ul class="bullets">
+      <li>Au travail ou à l'école : l'accord du service informatique avant de relier Cupola au réseau.</li>
+      <li>Chargeur USB 5 V, d'au moins 2 A.</li>
+      <li>Ne débranchez pas Cupola pendant une mise à jour.</li>
+      <li>Usage intérieur, au sec, loin d'une source de chaleur.</li>
+      <li>Petites pièces et câbles : hors de portée des jeunes enfants.</li>
+    </ul>
+    <ul class="bullets">
+      <li>La luminosité de l'anneau est plafonnée pour ne pas éblouir ; ne pas fixer les LED de près.</li>
+      <li>Mises à jour signées : Cupola refuse tout logiciel qui ne vient pas de son créateur.</li>
+      <li>Mots de passe tirés au hasard, visibles seulement sur l'écran. Ne laissez pas « Bonjour ! » affiché : qui le voit peut régler le Wi-Fi à votre place.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
